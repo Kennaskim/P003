@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Body, Param, Patch, UseGuards, UseInterceptors } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { Controller, Get, Post, Body, Param, Patch, UseGuards, UseInterceptors, Query } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 import { MaintenanceService } from './maintenance.service.js';
 import { CreateMaintenanceDto, UpdateMaintenanceDto } from './dto/maintenance.dto.js';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
@@ -28,9 +28,10 @@ export class MaintenanceController {
     }
 
     @ApiOperation({ summary: 'Get all maintenance requests for the current tenant' })
+    @ApiQuery({ name: 'unitId', required: false, type: String })
     @Get()
-    async findAll() {
-        const data = await this.maintenanceService.findAll();
+    async findAll(@Query('unitId') unitId?: string) {
+        const data = await this.maintenanceService.findAll(unitId);
         return { success: true, data };
     }
 

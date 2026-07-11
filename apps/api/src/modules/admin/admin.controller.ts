@@ -47,9 +47,9 @@ export class AdminController {
     @Audit('UPDATE_SUBSCRIPTION', 'TENANT')
     async updateSubscription(
         @Param('id') tenantId: string,
-        @Body() dto: { plan: string; status: string }
+        @Body() dto: { plan: string; status: string; expiresAt?: string }
     ) {
-        const data = await this.adminService.updateTenantSubscription(tenantId, dto.plan, dto.status);
+        const data = await this.adminService.updateTenantSubscription(tenantId, dto.plan, dto.status, dto.expiresAt);
         return { success: true, data, message: 'Subscription updated successfully' };
     }
 }

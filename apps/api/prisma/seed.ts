@@ -39,6 +39,26 @@ async function main() {
         }
     });
 
+    // 2b. Create the super admin user
+    const superAdminUser = await prisma.user.upsert({
+        where: { email: 'superadmin@platform.com' },
+        update: {
+            tenantId: tenant.id,
+            password: hashedPassword,
+            firstName: 'Super',
+            lastName: 'Admin',
+            role: 'SUPER_ADMIN'
+        },
+        create: {
+            tenantId: tenant.id,
+            email: 'superadmin@platform.com',
+            password: hashedPassword,
+            firstName: 'Super',
+            lastName: 'Admin',
+            role: 'SUPER_ADMIN'
+        }
+    });
+
     // 3. Create a sample property
     const property = await prisma.property.upsert({
         where: { id: 'seed-property-001' },

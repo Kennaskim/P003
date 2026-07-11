@@ -36,8 +36,9 @@ export class RentInvoicesService {
         });
     }
 
-    async findAll() {
+    async findAll(rentalAgreementId?: string) {
         return this.prisma.tenantClient.rentInvoice.findMany({
+            where: rentalAgreementId ? { rentalAgreementId } : {},
             include: {
                 rentalAgreement: {
                     include: {
@@ -86,7 +87,8 @@ export class RentInvoicesService {
                 data: {
                     amount: dto.amount,
                     method: dto.method,
-                    mpesaReceipt: dto.reference || `MANUAL-${Date.now()}`,
+                    mpesaReceipt: dto.method === 'MPESA' ? dto.reference : null,
+                    paymentReference: dto.method !== 'MPESA' ? dto.reference || `MANUAL-${Date.now()}` : null,
                     status: 'COMPLETED',
                     rentInvoiceId: id,
                     rentalAgreementId: invoice.rentalAgreementId,

@@ -5,6 +5,7 @@ import express from 'express';
 import { AuthService } from './auth.service.js';
 import { RegisterDto, LoginDto } from './dto/auth.dto.js';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
+import { Public } from '../../common/decorators/public.decorator.js';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -16,6 +17,7 @@ export class AuthController {
     @ApiResponse({ status: 400, description: 'Bad Request - Validation failed.' })
     // Enforce strict rate limit: 5 attempts per 60 seconds
     @Throttle({ default: { limit: 5, ttl: 60000 } })
+    @Public()
     @Post('register')
     async register(@Body() dto: RegisterDto, @Req() req: express.Request, @Res({ passthrough: true }) res: express.Response) {
         const ip = req.ip || req.socket.remoteAddress;
@@ -35,6 +37,7 @@ export class AuthController {
     @ApiResponse({ status: 401, description: 'Invalid credentials.' })
     // Enforce strict rate limit: 5 attempts per 60 seconds
     @Throttle({ default: { limit: 5, ttl: 60000 } })
+    @Public()
     @Post('login')
     async login(@Body() dto: LoginDto, @Req() req: express.Request, @Res({ passthrough: true }) res: express.Response) {
         const ip = req.ip || req.socket.remoteAddress;
@@ -79,6 +82,7 @@ export class AuthController {
     }
     @ApiOperation({ summary: 'Rotate refresh token' })
     @ApiResponse({ status: 200, description: 'New access token generated.' })
+    @Public()
     @Post('refresh')
     async refresh(@Req() req: express.Request, @Res({ passthrough: true }) res: express.Response) {
         const refreshToken = req.cookies?.['refresh_token'];
@@ -99,6 +103,7 @@ export class AuthController {
         };
     }
     @ApiOperation({ summary: 'Request password reset email' })
+    @Public()
     @Post('forgot-password')
     async forgotPassword(@Body('email') email: string) {
         await this.authService.requestPasswordReset(email);
@@ -107,6 +112,7 @@ export class AuthController {
     }
 
     @ApiOperation({ summary: 'Reset password using token' })
+    @Public()
     @Post('reset-password')
     async resetPassword(@Body() body: any) {
         const { token, newPassword } = body;

@@ -35,6 +35,7 @@ import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { AuditLogInterceptor } from './common/interceptors/audit-log.interceptor';
 import { SubscriptionGuard } from './common/guards/subscription.guard.js';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 
 @Module({
   imports: [
@@ -104,15 +105,19 @@ import { SubscriptionGuard } from './common/guards/subscription.guard.js';
   ],
 
   controllers: [AppController],
-  providers: [
-    {
-      provide: APP_GUARD,
-      useClass: ThrottlerGuard
-    },
-    {
-      provide: APP_GUARD,
-      useClass: SubscriptionGuard
-    },
+    providers: [
+        {
+            provide: APP_GUARD,
+            useClass: ThrottlerGuard
+        },
+        {
+            provide: APP_GUARD,
+            useClass: JwtAuthGuard
+        },
+        {
+            provide: APP_GUARD,
+            useClass: SubscriptionGuard
+        },
     {
       provide: APP_INTERCEPTOR,
       useClass: AuditLogInterceptor,

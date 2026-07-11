@@ -19,8 +19,9 @@ export class MaintenanceService {
         });
     }
 
-    async findAll() {
+    async findAll(unitId?: string) {
         return this.prisma.tenantClient.maintenanceRequest.findMany({
+            where: unitId ? { unitId } : {},
             include: {
                 unit: {
                     include: { property: true },

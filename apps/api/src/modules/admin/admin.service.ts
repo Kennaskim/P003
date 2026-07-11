@@ -53,7 +53,7 @@ export class AdminService {
     /**
      * Update a tenant's SaaS subscription plan and status
      */
-    async updateTenantSubscription(tenantId: string, plan: string, status: string) {
+    async updateTenantSubscription(tenantId: string, plan: string, status: string, expiresAt?: string) {
         const tenant = await this.prisma.client.tenant.findUnique({ where: { id: tenantId } });
         if (!tenant) throw new NotFoundException('Tenant not found');
 
@@ -62,6 +62,7 @@ export class AdminService {
             data: {
                 subscriptionPlan: plan,
                 subscriptionStatus: status,
+                subscriptionExpiresAt: expiresAt ? new Date(expiresAt) : undefined,
             }
         });
     }

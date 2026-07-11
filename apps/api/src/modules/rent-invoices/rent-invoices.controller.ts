@@ -1,5 +1,5 @@
-import { Controller, Get, Post, Body, Param, Put, UseGuards, UseInterceptors } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { Controller, Get, Post, Body, Param, Put, UseGuards, UseInterceptors, Query } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiBearerAuth, ApiQuery } from '@nestjs/swagger';
 import { RentInvoicesService } from './rent-invoices.service';
 import { CreateRentInvoiceDto, UpdateRentInvoiceDto } from './dto/rent-invoice.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -25,9 +25,10 @@ export class RentInvoicesController {
     }
 
     @ApiOperation({ summary: 'Get all invoices across all tenants' })
+    @ApiQuery({ name: 'rentalAgreementId', required: false, type: String })
     @Get()
-    async findAll() {
-        const data = await this.rentInvoicesService.findAll();
+    async findAll(@Query('rentalAgreementId') rentalAgreementId?: string) {
+        const data = await this.rentInvoicesService.findAll(rentalAgreementId);
         return { success: true, data };
     }
 

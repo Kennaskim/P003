@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
 import { format } from "date-fns"
 import { Loader2, Building2 } from "lucide-react"
 import { toast } from "sonner"
@@ -22,12 +23,13 @@ export default function SuperAdminTenantsPage() {
         },
     });
 
-    const handleSubscriptionUpdate = async (tenantId: string, field: 'plan' | 'status', value: string, currentPlan: string, currentStatus: string) => {
+    const handleSubscriptionUpdate = async (tenantId: string, field: 'plan' | 'status' | 'expiresAt', value: string, currentPlan: string, currentStatus: string, currentExpiresAt: string | null) => {
         try {
             setUpdatingId(tenantId);
             const payload = {
                 plan: field === 'plan' ? value : currentPlan,
                 status: field === 'status' ? value : currentStatus,
+                expiresAt: field === 'expiresAt' ? value : currentExpiresAt,
             };
 
             await api.patch(`/admin/tenants/${tenantId}/subscription`, payload);
@@ -73,6 +75,7 @@ export default function SuperAdminTenantsPage() {
                                         <TableHead>Joined Date</TableHead>
                                         <TableHead>Plan Tier</TableHead>
                                         <TableHead>Account Status</TableHead>
+                                        <TableHead>Expiry Date</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -94,7 +97,7 @@ export default function SuperAdminTenantsPage() {
                                                 <Select
                                                     disabled={updatingId === tenant.id}
                                                     defaultValue={tenant.subscriptionPlan || "STARTER"}
-                                                    onValueChange={(val) => handleSubscriptionUpdate(tenant.id, 'plan', val, tenant.subscriptionPlan, tenant.subscriptionStatus)}
+                                                    onValueChange={(val) => handleSubscriptionUpdate(tenant.id, 'plan', val, tenant.subscriptionPlan, tenant.subscriptionStatus, tenant.subscriptionExpiresAt)}
                                                 >
                                                     <SelectTrigger className="w-[140px]">
                                                         <SelectValue />
@@ -110,7 +113,7 @@ export default function SuperAdminTenantsPage() {
                                                 <Select
                                                     disabled={updatingId === tenant.id}
                                                     defaultValue={tenant.subscriptionStatus || "TRIAL"}
-                                                    onValueChange={(val) => handleSubscriptionUpdate(tenant.id, 'status', val, tenant.subscriptionPlan, tenant.subscriptionStatus)}
+                                                    onValueChange={(val) => handleSubscriptionUpdate(tenant.id, 'status', val, tenant.subscriptionPlan, tenant.subscriptionStatus, tenant.subscriptionExpiresAt)}
                                                 >
                                                     <SelectTrigger className="w-[140px]">
                                                         <SelectValue />
@@ -122,6 +125,15 @@ export default function SuperAdminTenantsPage() {
                                                         <SelectItem value="CANCELLED">Cancelled</SelectItem>
                                                     </SelectContent>
                                                 </Select>
+                                            </TableCell>
+                                            <TableCell>
+                                                <Input 
+                                                    type="date"
+                                                    disabled={updatingId === tenant.id}
+                                                    defaultValue={tenant.subscriptionExpiresAt ? format(new Date(tenant.subscriptionExpiresAt), "yyyy-MM-dd") : ""}
+                                                    onChange={(e) => handleSubscriptionUpdate(tenant.id, 'expiresAt', e.target.value, tenant.subscriptionPlan, tenant.subscriptionStatus, tenant.subscriptionExpiresAt)}
+                                                    className="w-[140px]"
+                                                />
                                             </TableCell>
                                         </TableRow>
                                     ))}
