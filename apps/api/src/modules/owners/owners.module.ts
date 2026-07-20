@@ -3,8 +3,8 @@ import { OwnersController } from './owners.controller.js';
 import { OwnersService } from './owners.service.js';
 
 @Module({
-    controllers: [OwnersController],
-    providers: [OwnersService],
-    exports: [OwnersService],
+  controllers: [OwnersController],
+  providers: [OwnersService],
+  exports: [OwnersService],
 })
-export class OwnersModule { }
+export class OwnersModule {}

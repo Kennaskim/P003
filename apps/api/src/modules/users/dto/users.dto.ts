@@ -3,27 +3,27 @@ import { ApiProperty } from '@nestjs/swagger';
 import { UserRole } from '@prisma/client';
 
 export class InviteUserDto {
-    @ApiProperty()
-    @IsEmail()
-    email: string;
+  @ApiProperty()
+  @IsEmail()
+  email: string;
 
-    @ApiProperty()
-    @IsString()
-    @IsNotEmpty()
-    firstName: string;
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  firstName: string;
 
-    @ApiProperty()
-    @IsString()
-    @IsNotEmpty()
-    lastName: string;
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  lastName: string;
 
-    @ApiProperty({ enum: UserRole })
-    @IsEnum(UserRole)
-    role: UserRole;
+  @ApiProperty({ enum: UserRole })
+  @IsEnum(UserRole)
+  role: UserRole;
 }
 
 export class UpdateRoleDto {
-    @ApiProperty({ enum: UserRole })
-    @IsEnum(UserRole)
-    role: UserRole;
+  @ApiProperty({ enum: UserRole })
+  @IsEnum(UserRole)
+  role: UserRole;
 }

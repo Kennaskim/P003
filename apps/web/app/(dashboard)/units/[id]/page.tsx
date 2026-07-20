@@ -1,12 +1,14 @@
 "use client";
+import { use } from 'react'; // 1. Import 'use' from React
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/axios';
-import { useParams } from 'next/navigation';
 import Link from 'next/link';
 
-export default function UnitDetailsPage() {
-    const params = useParams();
-    const unitId = params.id as string;
+// 2. Type params as a Promise
+export default function UnitDetailsPage({ params }: { params: Promise<{ id: string }> }) {
+    // 3. Unwrap the params Promise using React.use()
+    const resolvedParams = use(params);
+    const unitId = resolvedParams.id;
 
     const { data: unit, isLoading, error } = useQuery({
         queryKey: ['unit', unitId],

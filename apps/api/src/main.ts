@@ -30,7 +30,12 @@ async function bootstrap() {
   const isDev = configService.get<string>('NODE_ENV') !== 'production';
 
   const allowedOrigins = isDev
-    ? [frontendUrl, 'http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002']
+    ? [
+        frontendUrl,
+        'http://localhost:3000',
+        'http://localhost:3001',
+        'http://localhost:3002',
+      ]
     : [frontendUrl];
 
   app.enableCors({
@@ -79,7 +84,13 @@ async function bootstrap() {
   await app.listen(port);
 
   Logger.log(`API running securely on port ${port}`, 'Bootstrap');
-  Logger.log(`Strict CORS allowed origins: ${allowedOrigins.join(', ')}`, 'Bootstrap');
-  Logger.log(`Swagger running on http://localhost:${port}/api/v1/docs`, 'Bootstrap');
+  Logger.log(
+    `Strict CORS allowed origins: ${allowedOrigins.join(', ')}`,
+    'Bootstrap',
+  );
+  Logger.log(
+    `Swagger running on http://localhost:${port}/api/v1/docs`,
+    'Bootstrap',
+  );
 }
 bootstrap();

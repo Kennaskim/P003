@@ -9,6 +9,7 @@ import { PrismaModule } from '../prisma/prisma.module.js';
 import { JwtStrategy } from './common/strategies/jwt.strategy.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { CacheModule } from '@nestjs/cache-manager';
 
 // Feature Modules
 import { AuthModule } from './modules/auth/auth.module';
@@ -39,17 +40,20 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 
 @Module({
   imports: [
+    CacheModule.register({ isGlobal: true }),
     ConfigModule.forRoot({ isGlobal: true }),
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
 
     // Rate Limiting
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 100,
-    }]),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 100,
+      },
+    ]),
 
-    // BullMQ / Redis Configuration 
+    // BullMQ / Redis Configuration
     BullModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
@@ -77,7 +81,9 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         secret: config.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: (config.get<string>('JWT_EXPIRES_IN') || '15m') as any },
+        signOptions: {
+          expiresIn: (config.get<string>('JWT_EXPIRES_IN') || '15m') as any,
+        },
       }),
     }),
 
@@ -105,25 +111,25 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
   ],
 
   controllers: [AppController],
-    providers: [
-        {
-            provide: APP_GUARD,
-            useClass: ThrottlerGuard
-        },
-        {
-            provide: APP_GUARD,
-            useClass: JwtAuthGuard
-        },
-        {
-            provide: APP_GUARD,
-            useClass: SubscriptionGuard
-        },
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: SubscriptionGuard,
+    },
     {
       provide: APP_INTERCEPTOR,
       useClass: AuditLogInterceptor,
     },
     AppService,
-    JwtStrategy
+    JwtStrategy,
   ],
 })
-export class AppModule { }
+export class AppModule {}

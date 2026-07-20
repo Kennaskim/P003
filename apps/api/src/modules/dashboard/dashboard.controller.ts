@@ -11,11 +11,11 @@ import { UserRole } from '@prisma/client';
 @Roles(UserRole.SUPER_ADMIN, UserRole.PROPERTY_MANAGER, UserRole.LANDLORD)
 @Controller('dashboard')
 export class DashboardController {
-    constructor(private readonly dashboardService: DashboardService) { }
+  constructor(private readonly dashboardService: DashboardService) {}
 
-    @Get('metrics')
-    async getMetrics() {
-        const data = await this.dashboardService.getMetrics();
-        return { success: true, data };
-    }
+  @Get('metrics')
+  async getMetrics() {
+    const data = await this.dashboardService.getMetrics();
+    return { success: true, data };
+  }
 }

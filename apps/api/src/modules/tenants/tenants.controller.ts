@@ -8,17 +8,20 @@ import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 @UseGuards(JwtAuthGuard)
 @Controller('tenants')
 export class TenantsController {
-    constructor(private readonly tenantsService: TenantsService) { }
+  constructor(private readonly tenantsService: TenantsService) {}
 
-    @Get('me')
-    async getProfile(@Req() req: any) {
-        const data = await this.tenantsService.getTenantProfile(req.user.tenantId);
-        return { success: true, data };
-    }
+  @Get('me')
+  async getProfile(@Req() req: any) {
+    const data = await this.tenantsService.getTenantProfile(req.user.tenantId);
+    return { success: true, data };
+  }
 
-    @Patch('me')
-    async updateProfile(@Req() req: any, @Body('name') name: string) {
-        const data = await this.tenantsService.updateProfile(req.user.tenantId, name);
-        return { success: true, message: 'Profile updated', data };
-    }
+  @Patch('me')
+  async updateProfile(@Req() req: any, @Body('name') name: string) {
+    const data = await this.tenantsService.updateProfile(
+      req.user.tenantId,
+      name,
+    );
+    return { success: true, message: 'Profile updated', data };
+  }
 }

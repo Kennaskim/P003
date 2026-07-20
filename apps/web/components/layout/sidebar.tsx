@@ -14,6 +14,7 @@ import {
     Wrench,
     FileText,
     ShieldAlert,
+    BarChart2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/authStore";
@@ -27,7 +28,7 @@ const mainNavigation = [
     { name: "Billing & Invoices", href: "/billing", icon: CreditCard },
     { name: "Maintenance", href: "/maintenance", icon: Wrench },
     { name: "Documents", href: "/documents", icon: FileText },
-    { name: "Reports", href: "/reports", icon: FileText },
+    { name: "Reports", href: "/reports", icon: BarChart2 },
     { name: "Settings", href: "/settings", icon: Settings },
 ];
 

@@ -6,4 +6,4 @@ import { NotificationsService } from './notifications.service.js';
   providers: [NotificationsService],
   exports: [NotificationsService],
 })
-export class NotificationsModule { }
+export class NotificationsModule {}

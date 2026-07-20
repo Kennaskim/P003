@@ -4,6 +4,6 @@ import { OwnerPortalService } from './owner-portal.service';
 
 @Module({
   controllers: [OwnerPortalController],
-  providers: [OwnerPortalService]
+  providers: [OwnerPortalService],
 })
 export class OwnerPortalModule {}

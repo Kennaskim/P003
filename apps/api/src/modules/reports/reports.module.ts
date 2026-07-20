@@ -6,14 +6,14 @@ import { ReportsProcessor } from './reports.processor.js';
 import { PrismaModule } from '../../../prisma/prisma.module.js';
 
 @Module({
-    imports: [
-        PrismaModule,
-        BullModule.registerQueue({
-            name: 'reports-queue',
-        }),
-    ],
-    controllers: [ReportsController],
-    providers: [ReportsService, ReportsProcessor],
-    exports: [ReportsService],
+  imports: [
+    PrismaModule,
+    BullModule.registerQueue({
+      name: 'reports-queue',
+    }),
+  ],
+  controllers: [ReportsController],
+  providers: [ReportsService, ReportsProcessor],
+  exports: [ReportsService],
 })
-export class ReportsModule { }
+export class ReportsModule {}

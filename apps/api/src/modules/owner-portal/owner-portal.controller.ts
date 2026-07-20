@@ -12,12 +12,12 @@ import { OwnerPortalService } from './owner-portal.service.js';
 @Roles(UserRole.LANDLORD)
 @Controller('owner-portal')
 export class OwnerPortalController {
-    constructor(private readonly ownerPortalService: OwnerPortalService) { }
+  constructor(private readonly ownerPortalService: OwnerPortalService) {}
 
-    @ApiOperation({ summary: 'Get owner dashboard metrics' })
-    @Get('dashboard')
-    async getDashboard(@Req() req: any) {
-        const data = await this.ownerPortalService.getDashboardData(req.user.id);
-        return { success: true, data };
-    }
+  @ApiOperation({ summary: 'Get owner dashboard metrics' })
+  @Get('dashboard')
+  async getDashboard(@Req() req: any) {
+    const data = await this.ownerPortalService.getDashboardData(req.user.id);
+    return { success: true, data };
+  }
 }

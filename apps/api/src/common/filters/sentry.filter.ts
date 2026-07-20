@@ -1,4 +1,10 @@
-import { Catch, ArgumentsHost, HttpException, HttpStatus, Logger } from '@nestjs/common';
+import {
+  Catch,
+  ArgumentsHost,
+  HttpException,
+  HttpStatus,
+  Logger,
+} from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import * as Sentry from '@sentry/node';
 
@@ -9,7 +15,7 @@ export class SentryFilter extends BaseExceptionFilter {
   catch(exception: unknown, host: ArgumentsHost) {
     const ctx = host.switchToHttp();
     const request = ctx.getRequest();
-    
+
     // Determine the HTTP status code
     const status =
       exception instanceof HttpException
@@ -18,8 +24,10 @@ export class SentryFilter extends BaseExceptionFilter {
 
     // Only send critical 500+ server errors to Sentry (ignore 400s, 401s, 404s, etc.)
     if (status >= 500) {
-      this.logger.error(`[${request.method}] ${request.url} - Error captured by Sentry`);
-      
+      this.logger.error(
+        `[${request.method}] ${request.url} - Error captured by Sentry`,
+      );
+
       Sentry.captureException(exception, {
         extra: {
           path: request.url,

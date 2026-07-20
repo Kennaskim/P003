@@ -10,20 +10,20 @@ import { ReconciliationCronService } from './reconciliation-cron.service.js';
 import { SubscriptionReminderCronService } from './subscription-reminder-cron.service.js';
 
 @Module({
-    imports: [
-        ScheduleModule.forRoot(),
-        BullModule.registerQueue({
-            name: 'reports-queue',
-        }),
-        SmsModule,
-        MpesaModule
-    ],
-    providers: [
-        StatementCronService,
-        LateFeeCronService,
-        ReminderCronService,
-        ReconciliationCronService,
-        SubscriptionReminderCronService
-    ],
+  imports: [
+    ScheduleModule.forRoot(),
+    BullModule.registerQueue({
+      name: 'reports-queue',
+    }),
+    SmsModule,
+    MpesaModule,
+  ],
+  providers: [
+    StatementCronService,
+    LateFeeCronService,
+    ReminderCronService,
+    ReconciliationCronService,
+    SubscriptionReminderCronService,
+  ],
 })
-export class JobsModule { }
+export class JobsModule {}

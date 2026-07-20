@@ -5,43 +5,45 @@ import { SmsService } from './sms.service.js';
 
 @Processor('sms')
 export class SmsProcessor extends WorkerHost {
-    private readonly logger = new Logger(SmsProcessor.name);
+  private readonly logger = new Logger(SmsProcessor.name);
 
-    constructor(private readonly smsService: SmsService) {
-        super();
+  constructor(private readonly smsService: SmsService) {
+    super();
+  }
+
+  async process(job: Job<any, any, string>): Promise<void> {
+    this.logger.log(`Processing SMS job: ${job.name} (Job ID: ${job.id})`);
+
+    try {
+      if (job.name === 'send-invoice-sms') {
+        await this.handleInvoiceSms(job.data);
+      }
+      // You can add more job.name checks here later for (e.g., 'send-receipt-sms', 'send-maintenance-update')
+    } catch (error) {
+      this.logger.error(`Failed to process SMS job ${job.id}`, error);
+      throw error; // Triggers BullMQ's automatic retry mechanism
     }
+  }
 
-    async process(job: Job<any, any, string>): Promise<void> {
-        this.logger.log(`Processing SMS job: ${job.name} (Job ID: ${job.id})`);
+  private async handleInvoiceSms(data: {
+    renterName: string;
+    phone: string;
+    amountInKes: number;
+    dueDate: string;
+    unitName: string;
+  }) {
+    // Format integer KES amount for display
+    const amountInKes = Math.floor(data.amountInKes).toLocaleString('en-KE');
+    const formattedDate = new Date(data.dueDate).toLocaleDateString('en-KE', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
 
-        try {
-            if (job.name === 'send-invoice-sms') {
-                await this.handleInvoiceSms(job.data);
-            }
-            // You can add more job.name checks here later for (e.g., 'send-receipt-sms', 'send-maintenance-update')
-        } catch (error) {
-            this.logger.error(`Failed to process SMS job ${job.id}`, error);
-            throw error; // Triggers BullMQ's automatic retry mechanism
-        }
-    }
+    // Construct the SMS message
+    const message = `Hello ${data.renterName}, your rent invoice for ${data.unitName} is ready. Amount: KES ${amountInKes}. Due date: ${formattedDate}. Please pay via M-Pesa.`;
 
-    private async handleInvoiceSms(data: {
-        renterName: string;
-        phone: string;
-        amountInKes: number;
-        dueDate: string;
-        unitName: string;
-    }) {
-        // Format integer KES amount for display
-        const amountInKes = Math.floor(data.amountInKes).toLocaleString('en-KE');
-        const formattedDate = new Date(data.dueDate).toLocaleDateString('en-KE', {
-            day: 'numeric', month: 'short', year: 'numeric'
-        });
-
-        // Construct the SMS message
-        const message = `Hello ${data.renterName}, your rent invoice for ${data.unitName} is ready. Amount: KES ${amountInKes}. Due date: ${formattedDate}. Please pay via M-Pesa.`;
-
-        // Send it via the service
-        await this.smsService.sendSms(data.phone, message);
-    }
+    // Send it via the service
+    await this.smsService.sendSms(data.phone, message);
+  }
 }

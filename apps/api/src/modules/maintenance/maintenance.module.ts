@@ -3,7 +3,7 @@ import { MaintenanceService } from './maintenance.service';
 import { MaintenanceController } from './maintenance.controller';
 
 @Module({
-    controllers: [MaintenanceController],
-    providers: [MaintenanceService],
+  controllers: [MaintenanceController],
+  providers: [MaintenanceService],
 })
-export class MaintenanceModule { }
+export class MaintenanceModule {}
