@@ -11,7 +11,10 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { RentalAgreementsService } from './rental-agreements.service.js';
-import { CreateRentalAgreementDto } from './dto/rental-agreement.dto.js';
+import {
+  CreateRentalAgreementDto,
+  UpdateRentalAgreementDto,
+} from './dto/rental-agreement.dto.js';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard.js';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
 import { TenantInterceptor } from '../../common/interceptors/tenant.interceptor.js';
@@ -62,6 +65,20 @@ export class RentalAgreementsController {
   async findOne(@Param('id') id: string) {
     const data = await this.rentalAgreementsService.findOne(id);
     return { success: true, data };
+  }
+
+  @ApiOperation({ summary: 'Update a rental agreement' })
+  @Patch(':id')
+  async update(
+    @Param('id') id: string,
+    @Body() updateDto: UpdateRentalAgreementDto,
+  ) {
+    const data = await this.rentalAgreementsService.update(id, updateDto);
+    return {
+      success: true,
+      data,
+      message: 'Rental Agreement updated successfully',
+    };
   }
 
   @ApiOperation({ summary: 'Terminate an agreement and vacate the unit' })

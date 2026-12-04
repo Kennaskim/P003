@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/axios';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
+import { RentIncreaseDialog } from '@/components/agreements/rent-increase-dialog';
+import { MoveOutDialog } from '@/components/agreements/move-out-dialog';
 
 export default function AgreementDetailsPage() {
     const params = useParams();
@@ -29,7 +31,21 @@ export default function AgreementDetailsPage() {
 
     return (
         <div className="p-6 max-w-5xl mx-auto">
-            <h1 className="text-2xl font-bold mb-6">Rental Agreement Details</h1>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                <h1 className="text-2xl font-bold">Rental Agreement Details</h1>
+                {agreement?.isActive && (
+                    <div className="flex items-center gap-2">
+                        <RentIncreaseDialog
+                            agreementId={agreement.id}
+                            currentRent={agreement.rentAmount}
+                        />
+                        <MoveOutDialog
+                            agreementId={agreement.id}
+                            depositHeld={agreement.deposit}
+                        />
+                    </div>
+                )}
+            </div>
 
             {isLoading ? (
                 <p className="text-gray-500">Loading agreement...</p>

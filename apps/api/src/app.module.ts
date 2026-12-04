@@ -30,7 +30,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { OwnerPortalModule } from './modules/owner-portal/owner-portal.module';
 import { OwnersModule } from './modules/owners/owners.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module';
-
+import { HealthModule } from './modules/health/health.module';
 // Security
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
@@ -108,6 +108,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
     OwnerPortalModule,
     OwnersModule,
     NotificationsModule,
+    HealthModule,
   ],
 
   controllers: [AppController],
@@ -132,4 +133,4 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
     JwtStrategy,
   ],
 })
-export class AppModule {}
+export class AppModule { }

@@ -4,7 +4,10 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service.js';
-import { CreateRentalAgreementDto } from './dto/rental-agreement.dto.js';
+import {
+  CreateRentalAgreementDto,
+  UpdateRentalAgreementDto,
+} from './dto/rental-agreement.dto.js';
 import { UnitStatus } from '@prisma/client';
 
 @Injectable()
@@ -101,5 +104,21 @@ export class RentalAgreementsService {
     });
 
     return terminated;
+  }
+
+  async update(id: string, dto: UpdateRentalAgreementDto) {
+    const agreement = await this.findOne(id);
+
+    const updated = await this.prisma.tenantClient.rentalAgreement.update({
+      where: { id: agreement.id },
+      data: {
+        ...(dto.rentAmount !== undefined ? { rentAmount: dto.rentAmount } : {}),
+        ...(dto.deposit !== undefined ? { deposit: dto.deposit } : {}),
+        ...(dto.startDate ? { startDate: new Date(dto.startDate) } : {}),
+        ...(dto.isActive !== undefined ? { isActive: dto.isActive } : {}),
+      },
+    });
+
+    return updated;
   }
 }
